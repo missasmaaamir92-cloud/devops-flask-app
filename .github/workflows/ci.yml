@@ -1,11 +1,11 @@
-name: CI Pipeline
+name: CI-CD Pipeline
 
 on:
   push:
     branches: [ "master" ]
 
 jobs:
-  build:
+  build-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -14,3 +14,9 @@ jobs:
 
     - name: Build Docker image
       run: docker build -t devops-app .
+
+    - name: Run container test
+      run: |
+        docker run -d -p 5000:5000 --name test-app devops-app
+        sleep 5
+        docker ps
